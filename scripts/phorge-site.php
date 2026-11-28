@@ -116,6 +116,11 @@ function site_account(array $in, $is_admin) {
       ->setIsVerified(1);
     $user->openTransaction();
       id(new PhabricatorUserEditor())->setActor($user)->createNewUser($user, $email);
+      if ($is_admin) {
+        # As Phorge's own setup makes its first administrator: in the transaction that makes the account, so nothing
+        # (the daemons' work on a new account) loads it before it is one, and writes it back as it was.
+        site_user_change($user, PhabricatorUserEmpowerTransaction::TRANSACTIONTYPE, true);
+      }
     $user->saveTransaction();
     $user = site_user($in['name']);
   } else {

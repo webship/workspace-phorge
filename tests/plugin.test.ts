@@ -94,6 +94,13 @@ test('the site script runs on Phorge\'s own classes in the web container, and ea
   assert.match(account, /id\(new PhabricatorUserEditor\(\)\)->setActor\(\$user\)->createNewUser\(\$user, \$email\);/, 'an account made as Phorge\'s registration makes one');
   assert.match(account, /PhabricatorUserDisableTransaction::TRANSACTIONTYPE, false/, 'an account that is there is enabled again');
   assert.match(account, /PhabricatorUserEmpowerTransaction::TRANSACTIONTYPE, \(bool\)\$is_admin/, 'an administrator only when asked');
+  // A new administrator is made one in the transaction that makes the account, as Phorge's own setup does: the daemons'
+  // work on a new account cannot load it before, and write it back as it was (seen once on CI and once on DDEV).
+  const made = account.indexOf('createNewUser($user, $email)');
+  const empowered = account.indexOf('site_user_change($user, PhabricatorUserEmpowerTransaction::TRANSACTIONTYPE, true);');
+  const committed = account.indexOf('$user->saveTransaction();');
+  assert.ok(made > 0 && made < empowered && empowered < committed, 'createNewUser, then the empowering, then the commit');
+  assert.match(php('admin'), /if \(!\$user->getIsAdmin\(\) \|\| \$user->getIsDisabled\(\)\) \{/, 'and the administrator is checked after');
   assert.match(php('site_password'), /->setPassword\(new PhutilOpaqueEnvelope\(\$password\), \$user\)->save\(\);/, 'its password hashed by Phorge, as its Settings → Password does');
   const accounts = php('accounts');
   assert.match(accounts, /if \(\$role === 'owner' \|\| \$role === 'member'\) \{/, 'owner and member in the project');
