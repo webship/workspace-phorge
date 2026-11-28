@@ -51,7 +51,11 @@ function site_user($name) {
 function site_admin() {
   $admins = id(new PhabricatorPeopleQuery())->setViewer(site_viewer())->withIsAdmin(true)->withIsDisabled(false)->execute();
   if (!$admins) {
-    site_fail('no administrator account');
+    $seen = array();
+    foreach (id(new PhabricatorPeopleQuery())->setViewer(site_viewer())->execute() as $user) {
+      $seen[] = $user->getUsername().' (isAdmin '.(int)$user->getIsAdmin().', isDisabled '.(int)$user->getIsDisabled().')';
+    }
+    site_fail('no administrator account; the accounts: '.($seen ? implode(', ', $seen) : 'none'));
   }
   return head(msort($admins, 'getID'));
 }
@@ -154,6 +158,9 @@ function auth(array $in) {
 
 function admin(array $in) {
   $user = site_account($in, true);
+  if (!$user->getIsAdmin() || $user->getIsDisabled()) {
+    site_fail($user->getUsername().' is not an enabled administrator after the change (isAdmin '.(int)$user->getIsAdmin().', isDisabled '.(int)$user->getIsDisabled().')');
+  }
   echo 'The administrator is ', $user->getUsername(), ".\n";
 }
 

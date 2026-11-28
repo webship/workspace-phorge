@@ -508,6 +508,28 @@ PYEOF
   echo "The dashboard reads the tasks of ${url} as ${login} now: a new Conduit API token of that account is in ${settings} (not shown here, its earlier one ended), and ${PHORGE_PROJECT_NAME} is the default project when none was set." ;
 }
 
+# What the project's task last said of Phorge's daemons (workspace-phorge/phd.state, in the project's folder): they may
+# run in a container of their own, which the tools cannot reach. A word older than a minute and a half says the task is
+# not running.
+function phorge_daemons() {
+  local line word when age said ;
+  line="$(head -n 1 "${PHORGE_FILES}/phd.state" 2>/dev/null)" ;
+  [ -n "${line}" ] || { echo "the project's task has said nothing yet (is the project running?)" ; return 1 ; } ;
+  word="${line% *}" ; when="${line##* }" ;
+  age=$(( $(date -u +%s) - $(date -u -d "${when}" +%s 2>/dev/null || echo 0) )) ;
+  case "${word}" in
+    running\ *) said="running (${word#running } process(es), checked ${age} s ago)" ;;
+    waiting) said="not started yet: Phorge's storage is not ready (checked ${age} s ago)" ;;
+    paused) said="paused for an import" ;;
+    stopped) said="stopped, with the project" ;;
+    *) said="${line}" ;;
+  esac
+  if [ "${word}" != stopped ] && [ "${age}" -gt 90 ] ; then
+    said="${said}; the project's task has said nothing for ${age} s: is the project running?" ;
+  fi
+  echo "${said}" ;
+}
+
 # The tool of a site: what it is, its accounts, its counts; or one of its jobs.
 function phorge_cli_tool() {
   trim_project_name ;
@@ -531,7 +553,7 @@ function phorge_cli_tool() {
   else
     echo "${doc_name}/${PROJECT_NAME}: Phorge $(phorge_version)" ;
     echo "  the site:  $(phorge_url)" ;
-    echo "  its daemons: $(phorge_exec './bin/phd status' < /dev/null 2>/dev/null | tr -d '\r' | grep -c 'phd-daemon') running" ;
+    echo "  its daemons: $(phorge_daemons)" ;
     echo "  its counts: $(echo '{}' | phorge_site counts 2>/dev/null | tr -d '\r' | tail -n 1)" ;
     echo "" ;
     echo '{}' | phorge_site list ;
@@ -549,7 +571,11 @@ function phorge_db_extension() { echo '.sql.gz' ; }
 function phorge_export_db() {
   local file="$1" tmp=".phorge-dump-$$.sql.gz" ;
   rm -f "${tmp}" ;
-  phorge_exec "./bin/storage dump --compress --output /var/www/html/${tmp} --overwrite" < /dev/null > /dev/null 2>&1 \
+  # Phorge's dump calls mysqldump with "--" before each database's tables. The php stack of core 1.0.52 puts a wrapper
+  # in /usr/local/bin that adds --skip-ssl after every argument, which mysqldump then takes for a table
+  # (webship/workspace#1007); the client itself reads skip-ssl from the stack's option file, so the dump calls it, from
+  # /usr/bin, until a core release has the wrappers fixed.
+  phorge_exec "PATH=/usr/bin:/bin:\${PATH} ./bin/storage dump --compress --output /var/www/html/${tmp} --overwrite" < /dev/null > /dev/null 2>&1 \
     || { rm -f "${tmp}" ; echo "Phorge's dump could not be written (bin/storage dump)." >&2 ; return 1 ; } ;
   gzip -t "${tmp}" 2>/dev/null || { rm -f "${tmp}" ; echo "Phorge's dump is not a whole gzip file." >&2 ; return 1 ; } ;
   mkdir -p "$(dirname "${file}")" && mv "${tmp}" "${file}" || { rm -f "${tmp}" ; return 1 ; } ;

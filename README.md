@@ -88,7 +88,9 @@ the project's task (the core's `rt_daemon`): `workspace-phorge/phorge-phd.sh` st
 seconds and starts them again when they have ended, and stops them when it is asked to stop. It never ends by itself:
 before the project's first start has made Phorge's storage the daemons cannot start, and it tries again. On DDEV it is
 a `web_extra_daemons` entry (`.ddev/config.daemon-phd.yaml`); on Docker Compose and Podman the project's `daemons`
-service, on Kubernetes a second container of the web pod.
+service, on Kubernetes a second container of the web pod. The tools cannot reach a container of its own, so the task
+says what it last found in `workspace-phorge/phd.state` (running, waiting for the storage, paused for an import,
+stopped, with the time), which the tool reads.
 
 **How the accounts are made.** The builder's site script runs in the web container on Phorge's own classes
 (`workspace-phorge/phorge-site.php` of the project): the accounts, the project and the tasks are made with Phorge's
@@ -105,6 +107,11 @@ file, ending as a dump ends, and holding Phorge's databases), then pauses the da
 of their own, which the import's commands cannot reach: the import leaves `workspace-phorge/phd.pause`, the project's
 task stops them and answers with `phd.paused`, and starts them again once the pause is gone. A dump that fails a check
 changes nothing.
+
+Phorge's dump calls `mysqldump … -- <database> <table>`. The php stack of core 1.0.52 wraps the MariaDB clients in
+`/usr/local/bin` with `--skip-ssl` after every argument, which mysqldump then takes for a table
+([webship/workspace#1007](https://github.com/webship/workspace/issues/1007)). Until a core release has that fixed, the
+plugin's Backup calls the client from `/usr/bin`, which reads the stack's own `skip-ssl` option file.
 
 ### On Docker Compose, Podman and Kubernetes
 
