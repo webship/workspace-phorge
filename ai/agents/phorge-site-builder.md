@@ -38,7 +38,7 @@ site's mail at `https://mysite.ddev.site:8026`. The builder writes the settings 
 and PHP, Phorge's own configuration (`bin/config`: the project's MariaDB as root, since Phorge keeps a database per
 application, about sixty; the site's address; its mail), and makes the storage with Phorge's own
 `bin/storage upgrade`. Its daemons (phd: the task queue, the triggers, the search index) run beside the web server as
-the project's task, started again when they end. With `--runtime docker`, `podman` or `kubernetes` the builder works
+the project's task, which starts them again when they end. With `--runtime docker`, `podman` or `kubernetes` the builder works
 through the Workspace's runtime layer: the same php stack and MariaDB, at the address the runtime gives it; it needs a
 core whose php stack has pcntl (1.0.52 or later), which the daemons need, and says so before it changes anything on an
 older one. Lando and Docksal are not proven for Phorge yet: the builder says so and stops. Phorge's core only: no
@@ -57,9 +57,9 @@ Build one site at a time, and stop a site you are not using.
 
 A project of the same name is deleted first, with its databases and its files. Phorge keeps the files of tasks (up to
 1 MB each) in its database, so the row's Backup and Import carry them with the rest: Backup is Phorge's own
-`bin/storage dump` of all its databases, and Import checks the dump (whole, Phorge's, ending as a dump ends), stops the
-daemons, destroys the storage (`bin/storage destroy`), loads the dump, upgrades the storage and starts the daemons
-again. The site's own values are in `workspace-phorge/env` of the project, which only its owner can read, and
+`bin/storage dump` of all its databases, and Import checks the dump (whole, Phorge's, ending as a dump ends), pauses the
+daemons through the project's task, destroys the storage (`bin/storage destroy`), loads the dump, upgrades the storage
+and lifts the pause. The site's own values are in `workspace-phorge/env` of the project, which only its owner can read, and
 Phorge's in `phorge/conf/local/local.json`; never print them.
 
 **How the accounts are made.** The builder's site script (`workspace-phorge/phorge-site.php`) runs in the web

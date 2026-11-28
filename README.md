@@ -84,9 +84,11 @@ which it makes itself: it connects to the project's MariaDB as root. Phorge's ow
 `workspace-phorge/env` of the project, which only you can read. The builder never prints them.
 
 **Its daemons.** Phorge's daemons (phd: its task queue, its triggers, its search index) run beside the web server as
-the project's task (the core's `rt_daemon`): `workspace-phorge/phorge-phd.sh` starts them, watches them every 20
-seconds, stops them when it is asked to stop, and ends when they end, so the runtime starts it again. On DDEV it is a
-`web_extra_daemons` entry (`.ddev/config.daemon-phd.yaml`).
+the project's task (the core's `rt_daemon`): `workspace-phorge/phorge-phd.sh` starts them, checks them every 20
+seconds and starts them again when they have ended, and stops them when it is asked to stop. It never ends by itself:
+before the project's first start has made Phorge's storage the daemons cannot start, and it tries again. On DDEV it is
+a `web_extra_daemons` entry (`.ddev/config.daemon-phd.yaml`); on Docker Compose and Podman the project's `daemons`
+service, on Kubernetes a second container of the web pod.
 
 **How the accounts are made.** The builder's site script runs in the web container on Phorge's own classes
 (`workspace-phorge/phorge-site.php` of the project): the accounts, the project and the tasks are made with Phorge's
@@ -98,8 +100,10 @@ engine), so the row's Backup and Import carry them with everything else.
 
 **Backup and Import.** The core's database hook (webship/workspace#937) hands a Phorge site's databases to the plugin:
 Backup is Phorge's own `bin/storage dump` of all of them, in one gzip file; Import checks the dump first (a whole gzip
-file, ending as a dump ends, and holding Phorge's databases), then stops the daemons, destroys Phorge's storage
-(`bin/storage destroy`), loads the dump, upgrades the storage and starts the daemons again. A dump that fails a check
+file, ending as a dump ends, and holding Phorge's databases), then pauses the daemons, destroys Phorge's storage
+(`bin/storage destroy`), loads the dump, upgrades the storage and lifts the pause. The daemons may run in a container
+of their own, which the import's commands cannot reach: the import leaves `workspace-phorge/phd.pause`, the project's
+task stops them and answers with `phd.paused`, and starts them again once the pause is gone. A dump that fails a check
 changes nothing.
 
 ### On Docker Compose, Podman and Kubernetes

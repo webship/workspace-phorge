@@ -170,26 +170,53 @@ test('the runtimes: DDEV, Docker Compose, Podman and Kubernetes; another, an old
   assert.match(fn('phorge_configure'), /\.\/bin\/storage upgrade --force/, 'its storage made by its own upgrade');
 });
 
-test('the daemons\' task starts them, stops them when it is asked to stop, and ends when they end', async () => {
+test('the daemons\' task never ends by itself: it starts them, tries again until it can, pauses for an import and stops them when asked', async () => {
   const dir = tmp('phorge-phd-');
-  fs.mkdirSync(path.join(dir, 'bin'));
-  // A stand-in of bin/phd: it logs what it was asked; "status" answers what the file "running" says.
-  fs.writeFileSync(path.join(dir, 'bin', 'phd'), '#!/usr/bin/env bash\necho "$1" >> "$(dirname "$0")/../asked"\n[ "$1" != status ] || [ -f "$(dirname "$0")/../running" ]\n', { mode: 0o755 });
-  const task = path.join(PKG, 'scripts/phorge-phd.sh');
-  // Daemons that end by themselves end the task, which the runtime starts again.
-  let r = spawnSync('bash', [task], { env: { ...process.env, PHORGE_ROOT: dir }, encoding: 'utf8', timeout: 10000 });
-  assert.strictEqual(r.status, 1);
-  assert.match(r.stderr, /Phorge's daemons ended by themselves\./);
-  assert.deepStrictEqual(fs.readFileSync(path.join(dir, 'asked'), 'utf8').trim().split('\n'), ['stop', 'start', 'status'], 'those a stopped container left are stopped first');
-  // Asked to stop (TERM), it stops the daemons and ends.
-  fs.writeFileSync(path.join(dir, 'asked'), '');
-  fs.writeFileSync(path.join(dir, 'running'), '');
-  const child = spawn('bash', [task], { env: { ...process.env, PHORGE_ROOT: dir }, stdio: 'ignore' });
-  await new Promise((resolve) => setTimeout(resolve, 1500));
-  child.kill('SIGTERM');
+  fs.mkdirSync(path.join(dir, 'phorge', 'bin'), { recursive: true });
+  fs.mkdirSync(path.join(dir, 'files'));
+  // The task beside the site's files, as the builder places it; a stand-in of bin/phd that logs what it was asked:
+  // "status" answers what the file "running" says, "start" fails while the file "nostorage" is there, as before the
+  // project's first start has made Phorge's storage.
+  fs.copyFileSync(path.join(PKG, 'scripts/phorge-phd.sh'), path.join(dir, 'files', 'phorge-phd.sh'));
+  fs.writeFileSync(path.join(dir, 'phorge', 'bin', 'phd'), [
+    '#!/usr/bin/env bash',
+    'd="$(dirname "$0")/../.."',
+    'echo "$1" >> "$d/asked"',
+    'case "$1" in',
+    '  status) [ -f "$d/running" ] ;;',
+    '  start) [ ! -f "$d/nostorage" ] && : > "$d/running" ;;',
+    '  stop) rm -f "$d/running" ;;',
+    'esac',
+    '',
+  ].join('\n'), { mode: 0o755 });
+  const asked = () => fs.readFileSync(path.join(dir, 'asked'), 'utf8').trim().split('\n');
+  const until = async (test: () => boolean, ms: number) => { const end = Date.now() + ms; while (!test() && Date.now() < end) await new Promise((r) => setTimeout(r, 100)); return test(); };
+  fs.writeFileSync(path.join(dir, 'nostorage'), '');
+  const child = spawn('bash', [path.join(dir, 'files', 'phorge-phd.sh')], { env: { ...process.env, PHORGE_ROOT: path.join(dir, 'phorge') }, stdio: ['ignore', 'ignore', 'pipe'] });
+  let stderr = '';
+  child.stderr!.on('data', (b) => { stderr += String(b); });
+  try {
+    // Before the storage is made, the daemons cannot start: the task says so once, and keeps running.
+    assert.ok(await until(() => /could not start/.test(stderr), 5000), 'it says the daemons could not start');
+    assert.deepStrictEqual(asked().slice(0, 3), ['stop', 'status', 'start'], 'those a stopped container left are stopped first');
+    assert.strictEqual(child.exitCode, null, 'and it does not end');
+    // The storage made, the next check starts them (every 20 seconds).
+    fs.rmSync(path.join(dir, 'nostorage'));
+    assert.ok(await until(() => fs.existsSync(path.join(dir, 'running')), 25000), 'the daemons started at the next check');
+    // An import leaves phd.pause: the task stops them and answers with phd.paused; the pause lifted, it starts them.
+    fs.writeFileSync(path.join(dir, 'files', 'phd.pause'), '');
+    assert.ok(await until(() => fs.existsSync(path.join(dir, 'files', 'phd.paused')), 5000), 'phd.paused answers phd.pause');
+    assert.ok(!fs.existsSync(path.join(dir, 'running')), 'the daemons are stopped while the pause is there');
+    fs.rmSync(path.join(dir, 'files', 'phd.pause'));
+    assert.ok(await until(() => !fs.existsSync(path.join(dir, 'files', 'phd.paused')) && fs.existsSync(path.join(dir, 'running')), 5000), 'the pause lifted, they run again');
+  } finally {
+    // Asked to stop (TERM), it stops the daemons and ends cleanly.
+    child.kill('SIGTERM');
+  }
   const code = await new Promise((resolve) => child.on('exit', (c) => resolve(c)));
   assert.strictEqual(code, 0, 'it ends cleanly');
-  assert.deepStrictEqual(fs.readFileSync(path.join(dir, 'asked'), 'utf8').trim().split('\n'), ['stop', 'start', 'status', 'stop'], 'and stops the daemons on its way out');
+  assert.strictEqual(asked().pop(), 'stop', 'and stops the daemons on its way out');
+  assert.ok(!fs.existsSync(path.join(dir, 'running')));
 });
 
 test('the database hook: Phorge\'s own dump of all its databases, and an import that checks the dump before it destroys anything', () => {
@@ -199,7 +226,7 @@ test('the database hook: Phorge\'s own dump of all its databases, and an import 
   assert.match(fn('phorge_export_db'), /\.\/bin\/storage dump --compress --output \/var\/www\/html\/\$\{tmp\} --overwrite/);
   assert.match(fn('phorge_export_db'), /gzip -t "\$\{tmp\}"/, 'a dump that is not whole is not kept');
   const imp = fn('phorge_import_db');
-  const order = ['gzip -t', '-- Dump completed', 'phabricator_', './bin/phd stop', './bin/storage destroy --force', 'mysql -h db -uroot -proot', './bin/storage upgrade --force', './bin/phd start'];
+  const order = ['gzip -t', '-- Dump completed', 'phabricator_', ': > "${pause}"', './bin/phd stop', './bin/storage destroy --force', 'mysql -h db -uroot -proot', './bin/storage upgrade --force', '# The pause lifted'];
   let at = -1;
   for (const step of order) {
     const next = imp.indexOf(step);
@@ -212,10 +239,13 @@ test('the database hook: Phorge\'s own dump of all its databases, and an import 
     fs.writeFileSync(path.join(dir, 'dump.sql'), content);
     spawnSync('gzip', ['-f', path.join(dir, 'dump.sql')]);
     fs.writeFileSync(path.join(dir, 'asked'), '');
+    // The project's task, as it answers a pause at once; the commands of the web container, logged.
+    fs.mkdirSync(path.join(dir, 'workspace-phorge'), { recursive: true });
     return spawnSync('bash', ['-c', [
       `source "${path.join(PKG, 'scripts/functions/fun-phorge.sh')}" 2>/dev/null`,
       'phorge_exec() { echo "$1" >> asked ; } ; ddev() { echo "ddev $*" >> asked ; }',
-      'phorge_import_db dump.sql.gz ; echo "import: $?"',
+      'sleep() { [ -e workspace-phorge/phd.pause ] && : > workspace-phorge/phd.paused ; [ -e workspace-phorge/phd.pause ] || rm -f workspace-phorge/phd.paused ; }',
+      'phorge_import_db dump.sql.gz ; echo "import: $?" ; ls workspace-phorge | sed "s/^/left: /"',
     ].join('\n')], { cwd: dir, encoding: 'utf8' });
   };
   let r = run('CREATE DATABASE `phabricator_user`;\n');
@@ -228,7 +258,10 @@ test('the database hook: Phorge\'s own dump of all its databases, and an import 
   r = run('CREATE DATABASE /*!32312 IF NOT EXISTS*/ `phabricator_user`;\n-- Dump completed on 2026-11-28 17:45:49\n');
   assert.match(r.stdout, /^import: 0$/m);
   assert.deepStrictEqual(fs.readFileSync(path.join(dir, 'asked'), 'utf8').trim().split('\n').map((l) => l.replace(/\.phorge-import-\d+/, 'TMP')),
-    ['./bin/phd stop', './bin/storage destroy --force', 'ddev exec gzip -dc /var/www/html/TMP.sql.gz | mysql -h db -uroot -proot', './bin/storage upgrade --force', './bin/phd status > /dev/null 2>&1 || ./bin/phd start']);
+    ['./bin/phd stop', './bin/storage destroy --force', 'ddev exec gzip -dc /var/www/html/TMP.sql.gz | mysql -h db -uroot -proot', './bin/storage upgrade --force'],
+    'no daemon is started from the web container: the project\'s task starts them again once the pause is lifted');
+  assert.doesNotMatch(r.stdout, /^left: /m, 'the pause is lifted, and the task said so');
+  assert.doesNotMatch(r.stderr, /did not say it paused/, 'the task answered the pause');
 });
 
 test('the functions carry the names the core\'s tools look for; --connect keeps the token off screens and command lines', () => {

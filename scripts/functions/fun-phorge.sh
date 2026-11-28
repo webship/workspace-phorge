@@ -118,7 +118,8 @@ function phorge_refresh_files() {
   [ -d "${project_path}/${PHORGE_FILES}" ] || return 0 ;
   for f in phorge-site.php phorge-phd.sh ; do
     if [ -f "${from}/${f}" ] && ! cmp -s "${from}/${f}" "${project_path}/${PHORGE_FILES}/${f}" ; then
-      cp "${from}/${f}" "${project_path}/${PHORGE_FILES}/${f}" || return 1 ;
+      # A new file in the place of the old one: the running task (bash reads its script as it goes) keeps its own.
+      cp "${from}/${f}" "${project_path}/${PHORGE_FILES}/${f}.new" && mv -f "${project_path}/${PHORGE_FILES}/${f}.new" "${project_path}/${PHORGE_FILES}/${f}" || return 1 ;
     fi
   done
 }
@@ -540,8 +541,9 @@ function phorge_cli_tool() {
 
 # The database hook (webship/workspace#937): Phorge's databases (phabricator_*), not the stack's `db`, are the site's
 # data. An export is Phorge's own dump of all of them (bin/storage dump), in the project's folder then moved to the
-# file asked for; an import checks the dump is whole (gzip, and mysqldump's last line) before it destroys Phorge's
-# databases (bin/storage destroy) and loads the dump, then brings the schema up (bin/storage upgrade).
+# file asked for; an import checks the dump is whole (gzip, and mysqldump's last line) and Phorge's, pauses the daemons
+# (phd.pause, which the project's task answers with phd.paused), destroys Phorge's databases (bin/storage destroy),
+# loads the dump, brings the schema up (bin/storage upgrade) and lifts the pause.
 function phorge_db_extension() { echo '.sql.gz' ; }
 
 function phorge_export_db() {
@@ -555,7 +557,7 @@ function phorge_export_db() {
 }
 
 function phorge_import_db() {
-  local file="$1" tmp=".phorge-import-$$.sql.gz" ;
+  local file="$1" tmp=".phorge-import-$$.sql.gz" pause="${PHORGE_FILES}/phd.pause" paused="${PHORGE_FILES}/phd.paused" i ;
   [ -f "${file}" ] || { echo "No dump ${file}." >&2 ; return 1 ; } ;
   if ! gzip -t "${file}" 2>/dev/null || ! gzip -dc "${file}" 2>/dev/null | tail -n 1 | grep -q '^-- Dump completed' ; then
     echo "${file} is not a whole dump (gzip, and mysqldump's last line): nothing was changed." >&2 ;
@@ -567,14 +569,22 @@ function phorge_import_db() {
   fi
   cp "${file}" "${tmp}" || return 1 ;
   echo "Replacing Phorge's databases with ${file##*/}." ;
+  # The daemons may run in a container of their own: the project's task stops them when phd.pause is there, and says
+  # so with phd.paused (up to a minute). Where they share the web container (DDEV), they are stopped here too.
+  rm -f "${paused}" ; : > "${pause}" ;
+  for i in $(seq 1 30) ; do [ -e "${paused}" ] && break ; sleep 2 ; done
+  [ -e "${paused}" ] || echo "The project's task did not say it paused the daemons; going on." >&2 ;
   phorge_exec "./bin/phd stop" < /dev/null > /dev/null 2>&1 ;
-  phorge_exec "./bin/storage destroy --force" < /dev/null > /dev/null 2>&1 || { rm -f "${tmp}" ; echo "Phorge's databases could not be removed." >&2 ; return 1 ; } ;
+  if ! phorge_exec "./bin/storage destroy --force" < /dev/null > /dev/null 2>&1 ; then
+    rm -f "${tmp}" "${pause}" ; echo "Phorge's databases could not be removed." >&2 ; return 1 ;
+  fi
   ddev exec "gzip -dc /var/www/html/${tmp} | mysql -h db -uroot -proot" < /dev/null > /dev/null 2>&1 ; local rc=$? ;
   rm -f "${tmp}" ;
-  [ "${rc}" -eq 0 ] || { echo "The dump could not be loaded." >&2 ; return 1 ; } ;
+  [ "${rc}" -eq 0 ] || { rm -f "${pause}" ; echo "The dump could not be loaded." >&2 ; return 1 ; } ;
   phorge_exec "./bin/storage upgrade --force" < /dev/null > /dev/null 2>&1 ;
-  # The project's task starts the daemons again when it finds them gone; started here only if it has not yet.
-  phorge_exec "./bin/phd status > /dev/null 2>&1 || ./bin/phd start" < /dev/null > /dev/null 2>&1 ;
+  # The pause lifted: the project's task starts the daemons again.
+  rm -f "${pause}" ;
+  for i in $(seq 1 30) ; do [ -e "${paused}" ] || break ; sleep 2 ; done
   echo "Imported ${file##*/}." ;
 }
 
