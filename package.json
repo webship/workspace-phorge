@@ -1,0 +1,119 @@
+{
+  "name": "@webship.co/workspace-phorge",
+  "version": "1.0.0",
+  "description": "Phorge for Webship Workspace: the builder (`cmd-phorge-project.sh`, a site of the open-source software development platform on the Workspace's php stack, from its code at pinned commits, its daemons kept running), its tool (`cmd-tools-phorge-cli.sh`), the database hook of its many databases, the default accounts and a sample project with its workboard, the step pack in the testing setup, its tasks as work items for the workspace's AI CLI, and its AI agents, skill, command and prompts.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-phorge.git"
+  },
+  "workspacePlugin": {
+    "name": "phorge",
+    "label": "Phorge",
+    "summary": "A builder for Phorge sites with a sample project and its workboard; its tasks as work items",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "typeActions": {
+      "phorge": [
+        "sites",
+        "code"
+      ]
+    },
+    "settingsFile": "plugin.phorge.settings.yml",
+    "settingsTemplate": "config/plugin.phorge.settings.yml",
+    "labels": "config/settings.labels.yml",
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-phorge-project.sh",
+        "commands/cmd-tools-phorge-cli.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-phorge.sh"
+      ],
+      "args": [
+        "scripts/args/arg-phorge.sh",
+        "scripts/args/arg-phorge-cli.sh"
+      ],
+      "machine": [
+        "scripts/phorge-site.php",
+        "scripts/phorge-phd.sh",
+        "testing/site.feature"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/phorge-site-builder.md",
+        "ai/agents/phorge-tester.md",
+        "ai/agents/phorge-issue-worker.md"
+      ],
+      "skills": [
+        "ai/skills/phorge-scenarios"
+      ],
+      "commands": [
+        "ai/commands/phorge-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/phorge-build-and-test.md",
+        "ai/prompts/phorge-issue-to-branch.md"
+      ]
+    },
+    "features": [
+      "features/phorge.feature",
+      "features/phorge-runtimes.feature"
+    ],
+    "featuresSite": "cmd-phorge-project.sh ci-phorge --install --add-users --sample-content --runtime docker"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "config",
+    "features",
+    "scripts",
+    "testing",
+    "README.md"
+  ],
+  "dependencies": {
+    "@webship.co/workspace-tracker": "^1.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.11",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "error_code": null,
+  "error_info": null,
+  "result": {
+    "image": "https://phorge.test/file/data/fyfiacwugo7323qthp6p/PHID-FILE-fc75yi2swvo2slkpbhmv/57c2c3-alphanumeric_aleo-white_M.png-0%2C0%2C0%2C0.png",
+    "phid": "PHID-USER-of3syf7rtw5txvvaq42m",
+    "primaryEmail": "member@example.com",
+    "realName": "Member Test",
+    "roles": [
+      "verified",
+      "approved",
+      "activated"
+    ],
+    "uri": "https://phorge.test/p/member/",
+    "userName": "member"
+  }
+}

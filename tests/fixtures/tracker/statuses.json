@@ -1,0 +1,41 @@
+{
+  "error_code": null,
+  "error_info": null,
+  "result": {
+    "data": [
+      {
+        "closed": false,
+        "name": "Open",
+        "special": "default",
+        "value": "open"
+      },
+      {
+        "closed": true,
+        "name": "Resolved",
+        "special": "closed",
+        "value": "resolved"
+      },
+      {
+        "closed": true,
+        "name": "Wontfix",
+        "value": "wontfix"
+      },
+      {
+        "closed": true,
+        "name": "Invalid",
+        "value": "invalid"
+      },
+      {
+        "closed": true,
+        "name": "Duplicate",
+        "special": "duplicate",
+        "value": "duplicate"
+      },
+      {
+        "closed": true,
+        "name": "Spite",
+        "value": "spite"
+      }
+    ]
+  }
+}

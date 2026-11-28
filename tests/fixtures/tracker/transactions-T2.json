@@ -1,0 +1,130 @@
+{
+  "error_code": null,
+  "error_info": null,
+  "result": {
+    "cursor": {
+      "after": null,
+      "before": null,
+      "limit": 100
+    },
+    "data": [
+      {
+        "authorPHID": "PHID-USER-of3syf7rtw5txvvaq42m",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "operations": [
+            {
+              "operation": "add",
+              "phid": "PHID-USER-of3syf7rtw5txvvaq42m"
+            }
+          ]
+        },
+        "groupID": "uoo4cxdjc5yyet6wesd7l6273pbga6qo",
+        "id": 17,
+        "objectPHID": "PHID-TASK-xg6smhljqjfg5k6zrjkh",
+        "phid": "PHID-XACT-TASK-pgfzdadriffdoap",
+        "type": "subscribers"
+      },
+      {
+        "authorPHID": "PHID-USER-of3syf7rtw5txvvaq42m",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {},
+        "groupID": "uoo4cxdjc5yyet6wesd7l6273pbga6qo",
+        "id": 16,
+        "objectPHID": "PHID-TASK-xg6smhljqjfg5k6zrjkh",
+        "phid": "PHID-XACT-TASK-svujpmzzpvygxkj",
+        "type": null
+      },
+      {
+        "authorPHID": "PHID-USER-of3syf7rtw5txvvaq42m",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {},
+        "groupID": "uoo4cxdjc5yyet6wesd7l6273pbga6qo",
+        "id": 15,
+        "objectPHID": "PHID-TASK-xg6smhljqjfg5k6zrjkh",
+        "phid": "PHID-XACT-TASK-usiglbber5qgsra",
+        "type": null
+      },
+      {
+        "authorPHID": "PHID-USER-of3syf7rtw5txvvaq42m",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "operations": [
+            {
+              "operation": "add",
+              "phid": "PHID-PROJ-wb4sgeezzxi2linc76wp"
+            },
+            {
+              "operation": "add",
+              "phid": "PHID-PROJ-ip2pakp3tpu7e2377zav"
+            }
+          ]
+        },
+        "groupID": "uoo4cxdjc5yyet6wesd7l6273pbga6qo",
+        "id": 14,
+        "objectPHID": "PHID-TASK-xg6smhljqjfg5k6zrjkh",
+        "phid": "PHID-XACT-TASK-3uxltdmmf4yrhjt",
+        "type": "projects"
+      },
+      {
+        "authorPHID": "PHID-USER-of3syf7rtw5txvvaq42m",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "new": {
+            "name": "Normal",
+            "value": 50
+          },
+          "old": {
+            "name": "Needs Triage",
+            "value": 90
+          }
+        },
+        "groupID": "uoo4cxdjc5yyet6wesd7l6273pbga6qo",
+        "id": 13,
+        "objectPHID": "PHID-TASK-xg6smhljqjfg5k6zrjkh",
+        "phid": "PHID-XACT-TASK-7ex3kajgnt7q5n3",
+        "type": "priority"
+      },
+      {
+        "authorPHID": "PHID-USER-of3syf7rtw5txvvaq42m",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "new": "`greeting.sh --help` says greting.",
+          "old": ""
+        },
+        "groupID": "uoo4cxdjc5yyet6wesd7l6273pbga6qo",
+        "id": 12,
+        "objectPHID": "PHID-TASK-xg6smhljqjfg5k6zrjkh",
+        "phid": "PHID-XACT-TASK-pvf55qlh2xtke45",
+        "type": "description"
+      },
+      {
+        "authorPHID": "PHID-USER-of3syf7rtw5txvvaq42m",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "new": "The usage line spells greeting as greting",
+          "old": ""
+        },
+        "groupID": "uoo4cxdjc5yyet6wesd7l6273pbga6qo",
+        "id": 11,
+        "objectPHID": "PHID-TASK-xg6smhljqjfg5k6zrjkh",
+        "phid": "PHID-XACT-TASK-l2wqbhqw7kfglzd",
+        "type": "title"
+      }
+    ]
+  }
+}
