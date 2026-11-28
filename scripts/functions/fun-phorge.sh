@@ -298,10 +298,12 @@ import json, os
 print(json.dumps({"name": os.environ["PHORGE_TAG"], "description": "A tag for the tasks about documentation.", "workboard": False}))' ;
 }
 
-# The sample content: the tag, then the sample tasks.
+# The sample content: the tag, then the sample tasks, then their search index, at once and in this process (the daemons
+# would write it a moment later: a search right after the build finds them).
 function phorge_sample_content() {
   phorge_json_tag | phorge_site project > /dev/null || { echo "The tag ${PHORGE_TAG_NAME} could not be made." ; return 1 ; } ;
-  phorge_json_sample | phorge_site sample ;
+  phorge_json_sample | phorge_site sample || return 1 ;
+  phorge_exec "./bin/search index --type task" < /dev/null > /dev/null 2>&1 || echo "The search index of the sample tasks is left to the daemons." ;
 }
 
 # The sample tasks: made by the default accounts in the sample project, on its workboard, at several points of their

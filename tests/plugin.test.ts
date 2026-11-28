@@ -306,6 +306,8 @@ test('the functions carry the names the core\'s tools look for; --connect keeps 
   assert.match(testing, /elif ! \( cd "\$\{project_path\}" && phorge_sample_content > \/dev\/null 2>&1 \) ; then/, 'the sample content, in the project');
   assert.match(fn('phorge_cli_tool'), /echo '\{\}' \| phorge_site tidy ;/);
   assert.match(fn('phorge_cli_tool'), /its daemons: /, 'the tool says whether the daemons run');
+  const sample = fn('phorge_sample_content');
+  assert.ok(sample.indexOf('phorge_site sample') < sample.indexOf('./bin/search index --type task'), 'the sample tasks are indexed at once, after they are made: a search right after the build finds them');
 });
 
 test('the assistant is told how to build, test and connect a site, and what Phorge has', () => {
