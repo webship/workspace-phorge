@@ -1,0 +1,101 @@
+{
+  "error_code": null,
+  "error_info": null,
+  "result": {
+    "cursor": {
+      "after": null,
+      "before": null,
+      "limit": 100,
+      "order": null
+    },
+    "data": [
+      {
+        "attachments": {
+          "members": {
+            "members": []
+          }
+        },
+        "fields": {
+          "color": {
+            "key": "blue",
+            "name": "Blue"
+          },
+          "dateCreated": 1795879653,
+          "dateModified": 1795879653,
+          "depth": 0,
+          "description": "A tag for the tasks about documentation.",
+          "icon": {
+            "icon": "fa-briefcase",
+            "key": "project",
+            "name": "Project"
+          },
+          "milestone": null,
+          "name": "Documentation",
+          "parent": null,
+          "policy": {
+            "edit": "admin",
+            "join": "admin",
+            "view": "users"
+          },
+          "slug": "documentation",
+          "spacePHID": null,
+          "status": "active",
+          "subtype": "default"
+        },
+        "id": 2,
+        "phid": "PHID-PROJ-ip2pakp3tpu7e2377zav",
+        "type": "PROJ"
+      },
+      {
+        "attachments": {
+          "members": {
+            "members": [
+              {
+                "phid": "PHID-USER-of3syf7rtw5txvvaq42m"
+              },
+              {
+                "phid": "PHID-USER-evjpchbkk4ctrprxqma6"
+              }
+            ]
+          }
+        },
+        "fields": {
+          "color": {
+            "key": "blue",
+            "name": "Blue"
+          },
+          "dateCreated": 1795879651,
+          "dateModified": 1795879652,
+          "depth": 0,
+          "description": "The project the scenarios work on.",
+          "icon": {
+            "icon": "fa-briefcase",
+            "key": "project",
+            "name": "Project"
+          },
+          "milestone": null,
+          "name": "Webship site",
+          "parent": null,
+          "policy": {
+            "edit": "admin",
+            "join": "admin",
+            "view": "users"
+          },
+          "slug": "webship_site",
+          "spacePHID": null,
+          "status": "active",
+          "subtype": "default"
+        },
+        "id": 1,
+        "phid": "PHID-PROJ-wb4sgeezzxi2linc76wp",
+        "type": "PROJ"
+      }
+    ],
+    "maps": {
+      "slugMap": {}
+    },
+    "query": {
+      "queryKey": null
+    }
+  }
+}

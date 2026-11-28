@@ -1,0 +1,212 @@
+{
+  "error_code": null,
+  "error_info": null,
+  "result": {
+    "cursor": {
+      "after": null,
+      "before": null,
+      "limit": 100
+    },
+    "data": [
+      {
+        "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "new": "resolved",
+          "old": "open"
+        },
+        "groupID": "ughytpiringc3cqmf4bue47cuqtjyhus",
+        "id": 29,
+        "objectPHID": "PHID-TASK-lya73emilyyy4o3hgqqr",
+        "phid": "PHID-XACT-TASK-q4x56ygsemletqb",
+        "type": "status"
+      },
+      {
+        "authorPHID": "PHID-USER-of3syf7rtw5txvvaq42m",
+        "comments": [
+          {
+            "authorPHID": "PHID-USER-of3syf7rtw5txvvaq42m",
+            "content": {
+              "raw": "Checked: the output ends with a newline now."
+            },
+            "dateCreated": 1795879654,
+            "dateModified": 1795879654,
+            "id": 2,
+            "phid": "PHID-XCMT-pzv3ex3n44mjc546cwpn",
+            "removed": false,
+            "version": 1
+          }
+        ],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {},
+        "groupID": "ppgjc33iomeo3425zvu6fc25k7p3lqpa",
+        "id": 28,
+        "objectPHID": "PHID-TASK-lya73emilyyy4o3hgqqr",
+        "phid": "PHID-XACT-TASK-hqrmuslj6plqt5n",
+        "type": "comment"
+      },
+      {
+        "authorPHID": "PHID-USER-of3syf7rtw5txvvaq42m",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "operations": [
+            {
+              "operation": "add",
+              "phid": "PHID-USER-of3syf7rtw5txvvaq42m"
+            }
+          ]
+        },
+        "groupID": "ppgjc33iomeo3425zvu6fc25k7p3lqpa",
+        "id": 27,
+        "objectPHID": "PHID-TASK-lya73emilyyy4o3hgqqr",
+        "phid": "PHID-XACT-TASK-momtkzsleloie5f",
+        "type": "subscribers"
+      },
+      {
+        "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {},
+        "groupID": "gm6tg6anhh47awbqj2zpbuqtr3qaxopo",
+        "id": 26,
+        "objectPHID": "PHID-TASK-lya73emilyyy4o3hgqqr",
+        "phid": "PHID-XACT-TASK-jaejzx2ocyxgf6e",
+        "type": null
+      },
+      {
+        "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "new": "PHID-USER-evjpchbkk4ctrprxqma6",
+          "old": null
+        },
+        "groupID": "gm6tg6anhh47awbqj2zpbuqtr3qaxopo",
+        "id": 25,
+        "objectPHID": "PHID-TASK-lya73emilyyy4o3hgqqr",
+        "phid": "PHID-XACT-TASK-5mo6awmpuk3s7hs",
+        "type": "owner"
+      },
+      {
+        "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "operations": [
+            {
+              "operation": "add",
+              "phid": "PHID-USER-evjpchbkk4ctrprxqma6"
+            }
+          ]
+        },
+        "groupID": "7talvh2lnu5ez2etoo4wzyosg4352yti",
+        "id": 24,
+        "objectPHID": "PHID-TASK-lya73emilyyy4o3hgqqr",
+        "phid": "PHID-XACT-TASK-dgnpuzvujdpbqtq",
+        "type": "subscribers"
+      },
+      {
+        "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {},
+        "groupID": "7talvh2lnu5ez2etoo4wzyosg4352yti",
+        "id": 23,
+        "objectPHID": "PHID-TASK-lya73emilyyy4o3hgqqr",
+        "phid": "PHID-XACT-TASK-kz7ioulglf2ysct",
+        "type": null
+      },
+      {
+        "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {},
+        "groupID": "7talvh2lnu5ez2etoo4wzyosg4352yti",
+        "id": 22,
+        "objectPHID": "PHID-TASK-lya73emilyyy4o3hgqqr",
+        "phid": "PHID-XACT-TASK-5sdqpdctlop6qve",
+        "type": null
+      },
+      {
+        "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "operations": [
+            {
+              "operation": "add",
+              "phid": "PHID-PROJ-wb4sgeezzxi2linc76wp"
+            }
+          ]
+        },
+        "groupID": "7talvh2lnu5ez2etoo4wzyosg4352yti",
+        "id": 21,
+        "objectPHID": "PHID-TASK-lya73emilyyy4o3hgqqr",
+        "phid": "PHID-XACT-TASK-e2c5avyg23ywjmy",
+        "type": "projects"
+      },
+      {
+        "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "new": {
+            "name": "Low",
+            "value": 25
+          },
+          "old": {
+            "name": "Needs Triage",
+            "value": 90
+          }
+        },
+        "groupID": "7talvh2lnu5ez2etoo4wzyosg4352yti",
+        "id": 20,
+        "objectPHID": "PHID-TASK-lya73emilyyy4o3hgqqr",
+        "phid": "PHID-XACT-TASK-ovsusc4e4ydrla3",
+        "type": "priority"
+      },
+      {
+        "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "new": "The last line of the output has no newline.",
+          "old": ""
+        },
+        "groupID": "7talvh2lnu5ez2etoo4wzyosg4352yti",
+        "id": 19,
+        "objectPHID": "PHID-TASK-lya73emilyyy4o3hgqqr",
+        "phid": "PHID-XACT-TASK-etu7tuh56p3mci4",
+        "type": "description"
+      },
+      {
+        "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "new": "The greeting script ends without a newline",
+          "old": ""
+        },
+        "groupID": "7talvh2lnu5ez2etoo4wzyosg4352yti",
+        "id": 18,
+        "objectPHID": "PHID-TASK-lya73emilyyy4o3hgqqr",
+        "phid": "PHID-XACT-TASK-us5l7f544ijz45l",
+        "type": "title"
+      }
+    ]
+  }
+}

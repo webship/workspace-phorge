@@ -1,0 +1,126 @@
+{
+  "error_code": null,
+  "error_info": null,
+  "result": {
+    "cursor": {
+      "after": null,
+      "before": null,
+      "limit": 100
+    },
+    "data": [
+      {
+        "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "operations": [
+            {
+              "operation": "add",
+              "phid": "PHID-USER-evjpchbkk4ctrprxqma6"
+            }
+          ]
+        },
+        "groupID": "3d3rqmw2sep3mh33vfnes2nviee5fgdn",
+        "id": 36,
+        "objectPHID": "PHID-TASK-d4bjct672lbgkv7we5ep",
+        "phid": "PHID-XACT-TASK-g4oapz2ie2yu4g5",
+        "type": "subscribers"
+      },
+      {
+        "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {},
+        "groupID": "3d3rqmw2sep3mh33vfnes2nviee5fgdn",
+        "id": 35,
+        "objectPHID": "PHID-TASK-d4bjct672lbgkv7we5ep",
+        "phid": "PHID-XACT-TASK-ltcbag4vmpezgva",
+        "type": null
+      },
+      {
+        "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {},
+        "groupID": "3d3rqmw2sep3mh33vfnes2nviee5fgdn",
+        "id": 34,
+        "objectPHID": "PHID-TASK-d4bjct672lbgkv7we5ep",
+        "phid": "PHID-XACT-TASK-j2sdwzuac55yy2r",
+        "type": null
+      },
+      {
+        "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "operations": [
+            {
+              "operation": "add",
+              "phid": "PHID-PROJ-wb4sgeezzxi2linc76wp"
+            }
+          ]
+        },
+        "groupID": "3d3rqmw2sep3mh33vfnes2nviee5fgdn",
+        "id": 33,
+        "objectPHID": "PHID-TASK-d4bjct672lbgkv7we5ep",
+        "phid": "PHID-XACT-TASK-a7nyhanlcrxeqv5",
+        "type": "projects"
+      },
+      {
+        "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "new": {
+            "name": "Normal",
+            "value": 50
+          },
+          "old": {
+            "name": "Needs Triage",
+            "value": 90
+          }
+        },
+        "groupID": "3d3rqmw2sep3mh33vfnes2nviee5fgdn",
+        "id": 32,
+        "objectPHID": "PHID-TASK-d4bjct672lbgkv7we5ep",
+        "phid": "PHID-XACT-TASK-wfxe4ng3rkdxeaq",
+        "type": "priority"
+      },
+      {
+        "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "new": "Only the members of the project see this task.",
+          "old": ""
+        },
+        "groupID": "3d3rqmw2sep3mh33vfnes2nviee5fgdn",
+        "id": 31,
+        "objectPHID": "PHID-TASK-d4bjct672lbgkv7we5ep",
+        "phid": "PHID-XACT-TASK-tc4gya4c63wuv3x",
+        "type": "description"
+      },
+      {
+        "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "comments": [],
+        "dateCreated": 1795879654,
+        "dateModified": 1795879654,
+        "fields": {
+          "new": "The release checklist of the greeting",
+          "old": ""
+        },
+        "groupID": "3d3rqmw2sep3mh33vfnes2nviee5fgdn",
+        "id": 30,
+        "objectPHID": "PHID-TASK-d4bjct672lbgkv7we5ep",
+        "phid": "PHID-XACT-TASK-x5ytpnqfgiiixes",
+        "type": "title"
+      }
+    ]
+  }
+}

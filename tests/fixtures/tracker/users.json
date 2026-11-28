@@ -1,0 +1,124 @@
+{
+  "error_code": null,
+  "error_info": null,
+  "result": {
+    "cursor": {
+      "after": null,
+      "before": null,
+      "limit": 100,
+      "order": null
+    },
+    "data": [
+      {
+        "attachments": {},
+        "fields": {
+          "dateCreated": 1795879652,
+          "dateModified": 1795879653,
+          "policy": {
+            "edit": "no-one",
+            "view": "public"
+          },
+          "realName": "Stranger Test",
+          "roles": [
+            "verified",
+            "approved",
+            "activated"
+          ],
+          "username": "stranger"
+        },
+        "id": 5,
+        "phid": "PHID-USER-xcb4gbi2vqjq25dz3neb",
+        "type": "USER"
+      },
+      {
+        "attachments": {},
+        "fields": {
+          "dateCreated": 1795879652,
+          "dateModified": 1795879653,
+          "policy": {
+            "edit": "no-one",
+            "view": "public"
+          },
+          "realName": "Reader Test",
+          "roles": [
+            "verified",
+            "approved",
+            "activated"
+          ],
+          "username": "reader"
+        },
+        "id": 4,
+        "phid": "PHID-USER-2ndm75hxxaej3w7zcgpb",
+        "type": "USER"
+      },
+      {
+        "attachments": {},
+        "fields": {
+          "dateCreated": 1795879652,
+          "dateModified": 1795879653,
+          "policy": {
+            "edit": "no-one",
+            "view": "public"
+          },
+          "realName": "Member Test",
+          "roles": [
+            "verified",
+            "approved",
+            "activated"
+          ],
+          "username": "member"
+        },
+        "id": 3,
+        "phid": "PHID-USER-of3syf7rtw5txvvaq42m",
+        "type": "USER"
+      },
+      {
+        "attachments": {},
+        "fields": {
+          "dateCreated": 1795879652,
+          "dateModified": 1795879653,
+          "policy": {
+            "edit": "no-one",
+            "view": "public"
+          },
+          "realName": "Owner Test",
+          "roles": [
+            "verified",
+            "approved",
+            "activated"
+          ],
+          "username": "owner"
+        },
+        "id": 2,
+        "phid": "PHID-USER-evjpchbkk4ctrprxqma6",
+        "type": "USER"
+      },
+      {
+        "attachments": {},
+        "fields": {
+          "dateCreated": 1795879650,
+          "dateModified": 1795879651,
+          "policy": {
+            "edit": "no-one",
+            "view": "public"
+          },
+          "realName": "Webmaster Workspace",
+          "roles": [
+            "admin",
+            "verified",
+            "approved",
+            "activated"
+          ],
+          "username": "webmaster"
+        },
+        "id": 1,
+        "phid": "PHID-USER-fbgf6be2d7z3dtxukqdx",
+        "type": "USER"
+      }
+    ],
+    "maps": {},
+    "query": {
+      "queryKey": null
+    }
+  }
+}

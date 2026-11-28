@@ -1,0 +1,273 @@
+{
+  "error_code": null,
+  "error_info": null,
+  "result": {
+    "cursor": {
+      "after": null,
+      "before": null,
+      "limit": 100,
+      "order": "newest"
+    },
+    "data": [
+      {
+        "attachments": {
+          "columns": {
+            "boards": {
+              "PHID-PROJ-wb4sgeezzxi2linc76wp": {
+                "columns": [
+                  {
+                    "id": 1,
+                    "name": "Backlog",
+                    "phid": "PHID-PCOL-ineuwlwppdbfg2h5jrgo"
+                  }
+                ]
+              }
+            }
+          },
+          "projects": {
+            "projectPHIDs": [
+              "PHID-PROJ-wb4sgeezzxi2linc76wp"
+            ]
+          },
+          "subscribers": {
+            "subscriberCount": 1,
+            "subscriberPHIDs": [
+              "PHID-USER-evjpchbkk4ctrprxqma6"
+            ],
+            "viewerIsSubscribed": false
+          }
+        },
+        "fields": {
+          "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+          "closerPHID": null,
+          "dateClosed": null,
+          "dateCreated": 1795879654,
+          "dateModified": 1795879654,
+          "description": {
+            "raw": "Only the members of the project see this task."
+          },
+          "groupByProjectPHID": null,
+          "name": "The release checklist of the greeting",
+          "ownerPHID": null,
+          "points": null,
+          "policy": {
+            "edit": "PHID-PROJ-wb4sgeezzxi2linc76wp",
+            "interact": "PHID-PROJ-wb4sgeezzxi2linc76wp",
+            "view": "PHID-PROJ-wb4sgeezzxi2linc76wp"
+          },
+          "priority": {
+            "color": "orange",
+            "name": "Normal",
+            "value": 50
+          },
+          "spacePHID": null,
+          "status": {
+            "color": null,
+            "name": "Open",
+            "value": "open"
+          },
+          "subtype": "default"
+        },
+        "id": 4,
+        "phid": "PHID-TASK-d4bjct672lbgkv7we5ep",
+        "type": "TASK"
+      },
+      {
+        "attachments": {
+          "columns": {
+            "boards": {
+              "PHID-PROJ-wb4sgeezzxi2linc76wp": {
+                "columns": [
+                  {
+                    "id": 3,
+                    "name": "Done",
+                    "phid": "PHID-PCOL-b4o2cwimknpe537mia4k"
+                  }
+                ]
+              }
+            }
+          },
+          "projects": {
+            "projectPHIDs": [
+              "PHID-PROJ-wb4sgeezzxi2linc76wp"
+            ]
+          },
+          "subscribers": {
+            "subscriberCount": 2,
+            "subscriberPHIDs": [
+              "PHID-USER-evjpchbkk4ctrprxqma6",
+              "PHID-USER-of3syf7rtw5txvvaq42m"
+            ],
+            "viewerIsSubscribed": true
+          }
+        },
+        "fields": {
+          "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+          "closerPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+          "dateClosed": 1795879654,
+          "dateCreated": 1795879654,
+          "dateModified": 1795879654,
+          "description": {
+            "raw": "The last line of the output has no newline."
+          },
+          "groupByProjectPHID": null,
+          "name": "The greeting script ends without a newline",
+          "ownerPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+          "points": null,
+          "policy": {
+            "edit": "PHID-PROJ-wb4sgeezzxi2linc76wp",
+            "interact": "users",
+            "view": "users"
+          },
+          "priority": {
+            "color": "yellow",
+            "name": "Low",
+            "value": 25
+          },
+          "spacePHID": null,
+          "status": {
+            "color": null,
+            "name": "Resolved",
+            "value": "resolved"
+          },
+          "subtype": "default"
+        },
+        "id": 3,
+        "phid": "PHID-TASK-lya73emilyyy4o3hgqqr",
+        "type": "TASK"
+      },
+      {
+        "attachments": {
+          "columns": {
+            "boards": {
+              "PHID-PROJ-wb4sgeezzxi2linc76wp": {
+                "columns": [
+                  {
+                    "id": 1,
+                    "name": "Backlog",
+                    "phid": "PHID-PCOL-ineuwlwppdbfg2h5jrgo"
+                  }
+                ]
+              }
+            }
+          },
+          "projects": {
+            "projectPHIDs": [
+              "PHID-PROJ-ip2pakp3tpu7e2377zav",
+              "PHID-PROJ-wb4sgeezzxi2linc76wp"
+            ]
+          },
+          "subscribers": {
+            "subscriberCount": 1,
+            "subscriberPHIDs": [
+              "PHID-USER-of3syf7rtw5txvvaq42m"
+            ],
+            "viewerIsSubscribed": true
+          }
+        },
+        "fields": {
+          "authorPHID": "PHID-USER-of3syf7rtw5txvvaq42m",
+          "closerPHID": null,
+          "dateClosed": null,
+          "dateCreated": 1795879654,
+          "dateModified": 1795879654,
+          "description": {
+            "raw": "`greeting.sh --help` says greting."
+          },
+          "groupByProjectPHID": null,
+          "name": "The usage line spells greeting as greting",
+          "ownerPHID": null,
+          "points": null,
+          "policy": {
+            "edit": "PHID-PROJ-wb4sgeezzxi2linc76wp",
+            "interact": "users",
+            "view": "users"
+          },
+          "priority": {
+            "color": "orange",
+            "name": "Normal",
+            "value": 50
+          },
+          "spacePHID": null,
+          "status": {
+            "color": null,
+            "name": "Open",
+            "value": "open"
+          },
+          "subtype": "default"
+        },
+        "id": 2,
+        "phid": "PHID-TASK-xg6smhljqjfg5k6zrjkh",
+        "type": "TASK"
+      },
+      {
+        "attachments": {
+          "columns": {
+            "boards": {
+              "PHID-PROJ-wb4sgeezzxi2linc76wp": {
+                "columns": [
+                  {
+                    "id": 2,
+                    "name": "In Progress",
+                    "phid": "PHID-PCOL-mwa4qt2nhshr2np3lje7"
+                  }
+                ]
+              }
+            }
+          },
+          "projects": {
+            "projectPHIDs": [
+              "PHID-PROJ-wb4sgeezzxi2linc76wp"
+            ]
+          },
+          "subscribers": {
+            "subscriberCount": 2,
+            "subscriberPHIDs": [
+              "PHID-USER-of3syf7rtw5txvvaq42m",
+              "PHID-USER-evjpchbkk4ctrprxqma6"
+            ],
+            "viewerIsSubscribed": true
+          }
+        },
+        "fields": {
+          "authorPHID": "PHID-USER-evjpchbkk4ctrprxqma6",
+          "closerPHID": null,
+          "dateClosed": null,
+          "dateCreated": 1795879654,
+          "dateModified": 1795879654,
+          "description": {
+            "raw": "`greeting.sh` prints **Helo** where it should print **Hello**."
+          },
+          "groupByProjectPHID": null,
+          "name": "The greeting script says Helo instead of Hello",
+          "ownerPHID": "PHID-USER-of3syf7rtw5txvvaq42m",
+          "points": null,
+          "policy": {
+            "edit": "PHID-PROJ-wb4sgeezzxi2linc76wp",
+            "interact": "users",
+            "view": "users"
+          },
+          "priority": {
+            "color": "red",
+            "name": "High",
+            "value": 80
+          },
+          "spacePHID": null,
+          "status": {
+            "color": null,
+            "name": "Open",
+            "value": "open"
+          },
+          "subtype": "default"
+        },
+        "id": 1,
+        "phid": "PHID-TASK-3css6qcqttb56xmghsms",
+        "type": "TASK"
+      }
+    ],
+    "maps": {},
+    "query": {
+      "queryKey": null
+    }
+  }
+}
