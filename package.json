@@ -1,6 +1,6 @@
 {
   "name": "@webship.co/workspace-phorge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Phorge for Webship Workspace: the builder (`cmd-phorge-project.sh`, a site of the open-source software development platform on the Workspace's php stack, from its code at pinned commits, its daemons kept running), its tool (`cmd-tools-phorge-cli.sh`), the database hook of its many databases, the default accounts and a sample project with its workboard, the step pack in the testing setup, its tasks as work items for the workspace's AI CLI, and its AI agents, skill, command and prompts.",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
@@ -111,7 +111,7 @@
     "i18n"
   ],
   "dependencies": {
-    "@webship.co/workspace-tracker": "^1.0.2"
+    "@webship.co/workspace-tracker": "^1.0.3"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
