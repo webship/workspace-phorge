@@ -1,5 +1,9 @@
 # @webship.co/workspace-phorge
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-phorge) · [GitHub](https://github.com/webship/workspace-phorge) · [Issues](https://github.com/webship/workspace-phorge/issues) · [Releases](https://github.com/webship/workspace-phorge/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/phorge) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Phorge, the open-source software development platform, for the [Webship Workspace](https://github.com/webship/workspace),
 a container-based workspace (DDEV by default). The plugin brings:
 
@@ -30,6 +34,8 @@ bash core/scripts/plugins.sh --activate phorge --with-needs
 bash core/scripts/plugins.sh --install phorge --with-needs
 bash core/scripts/plugins.sh --configure phorge
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require phorge --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 ## What it needs
 
@@ -256,6 +262,19 @@ run makes are put away after each scenario; `--tidy` destroys them.
 ## Sponsor
 
 Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Phorge (the build makes them with its own tools).
+
+| User | Role in Phorge | What they can do |
+| --- | --- | --- |
+| `owner` | project member (managing) | Edits project and tasks |
+| `member` | project member | Edits tasks |
+| `reader` | user (not member) | Reads public tasks |
+| `stranger` | user (not member) | Refused members-only task |
+
+Roles as Phorge documents them: https://we.phorge.it/book/phorge/article/projects/
 
 ## License
 
